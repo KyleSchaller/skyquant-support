@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyQuant Water — Support</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1c1c1e;
+    --muted: #5c5c64;
+    --rule: #d9d9e0;
+    --link: #0a58c7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131316;
+      --fg: #ececf0;
+      --muted: #a0a0aa;
+      --rule: #34343c;
+      --link: #7fb4ff;
+    }
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto;
+    padding: 2rem 1.15rem 3.5rem;
+    max-width: 40em;
+    background: var(--bg);
+    color: var(--fg);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+  }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 .2rem; }
+  h2 {
+    font-size: 1.15rem;
+    margin: 2.2rem 0 .6rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+  }
+  h3 { font-size: 1rem; margin: 1.4rem 0 .3rem; }
+  p, ul { margin: 0 0 1rem; }
+  ul { padding-left: 1.3rem; }
+  li { margin-bottom: .4rem; }
+  a { color: var(--link); }
+  .tagline { color: var(--muted); margin: 0 0 1.6rem; font-size: 1.02rem; }
+  .answer { margin-top: 0; }
+  footer {
+    margin-top: 2.6rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: .9rem;
+  }
+</style>
+</head>
+<body>
+
+<h1>SkyQuant Water — Support</h1>
+<p class="tagline">Where the water comes from, and what comes out of the tap.</p>
+
+<p>
+  SkyQuant Water has two halves. <strong>Water supply</strong>: reservoir
+  levels across the nation (the Colorado River system in depth — Powell, Mead,
+  Flaming Gorge and the rest — plus the West's Reclamation reservoirs and
+  national storage from the Army Corps of Engineers, California, Texas and
+  USGS), river flows against their seasonal median, SNOTEL snowpack and the
+  snow-cover map, and Colorado basin water-supply forecasts.
+  <strong>Drinking water</strong>: about 50,000 active community water systems —
+  the utilities that supply water to homes year-round — each coloured by its
+  record of health-based violations under the Safe Drinking Water Act, with a
+  PFAS screening view from EPA's 2023–2025 monitoring, lead results, a detail
+  page for every system, a list you can search, a "Find my water system" button
+  and optional notifications for up to five systems you watch. All of it is
+  public government data, served by its operator's Sky Quant server.
+</p>
+
+<h2>What is in the app</h2>
+<h3>Water supply — the Supply, Reservoirs and Snow tabs, plus Rivers and Forecasts under More</h3>
+<ul>
+  <li>
+    <strong>The Supply map.</strong> Reservoirs drawn by how full they are,
+    river gauges by flow against their day-of-year median, SNOTEL snowpack
+    stations and water-supply forecast points, from the Colorado basin to the
+    whole nation.
+  </li>
+  <li>
+    <strong>Reservoirs.</strong> Storage, elevation, inflow and release, with
+    history charts — the Colorado system, the West's Reclamation reservoirs,
+    and the nation's reservoir storage.
+  </li>
+  <li>
+    <strong>Snow.</strong> SNOTEL snowpack and the NRCS basin index, and the
+    SNODAS snow-cover map.
+  </li>
+  <li>
+    <strong>Groundwater.</strong> A weekly NASA GRACE-FO map layer showing
+    where shallow groundwater is unusually dry or wet across the lower 48
+    &mdash; a modelled percentile against 1948&ndash;2012, not a volume and
+    not a drought declaration.
+  </li>
+  <li>
+    <strong>Rivers and Forecasts.</strong> USGS gauge flows and the Colorado
+    Basin River Forecast Center's water-supply forecasts.
+  </li>
+</ul>
+<h3>Drinking water — the Drinking Water tab, plus Watched systems under More</h3>
+<ul>
+  <li>
+    <strong>The map.</strong> One dot per community water system, sized by the
+    population it serves and coloured by its status. Systems the data can only
+    place approximately are drawn as hollow rings. Zoom in and each system's
+    service-area outline appears.
+  </li>
+  <li>
+    <strong>PFAS mode.</strong> Recolours the dots by the highest PFAS result
+    each system reported under EPA's fifth Unregulated Contaminant Monitoring
+    Rule (UCMR 5), relative to EPA's 2024 limits — a screening view, not a
+    violation (see below).
+  </li>
+  <li>
+    <strong>System detail.</strong> The status and the contaminants behind it;
+    a timeline of health-based violations (maximum contaminant level, maximum
+    residual disinfectant level and treatment-technique violations — open,
+    returned to compliance, or resolved); lead 90th-percentile results for each
+    monitoring period against the 15 µg/L action level and the 10 µg/L level of
+    EPA's 2024 Lead and Copper Rule Improvements; the UCMR 5 PFAS results;
+    facilities, counties and cities served; and the dates the data was fetched.
+  </li>
+  <li>
+    <strong>Systems list.</strong> (the list button on the Drinking Water map)
+    Every system in the current map view,
+    searchable by name, system ID (PWSID) or state, and sortable.
+  </li>
+  <li>
+    <strong>Find my water system.</strong> Locates the service area you are
+    standing in, on your phone. See the <a href="privacy.html">privacy
+    policy</a> for exactly what is and is not sent.
+  </li>
+  <li>
+    <strong>Watched systems.</strong> Watch up to five systems and the app
+    notifies you when one gains a new open health-based violation or changes
+    status.
+  </li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+
+<h3>What do the drinking-water colours mean?</h3>
+<ul>
+  <li><strong>Red</strong> — an open health-based violation: a maximum
+    contaminant level (MCL) or maximum residual disinfectant level (MRDL)
+    violation, or a treatment-technique violation other than the lead
+    inventory filing below.</li>
+  <li><strong>Amber</strong> — nothing open now, but a health-based violation
+    returned to compliance within the last year.</li>
+  <li><strong>Slate blue ("admin")</strong> — the only open item is
+    <em>Lead inventory filing overdue (LCRR)</em>: the system has not filed its
+    lead-service-line inventory under the Lead and Copper Rule Revisions. That
+    is overdue paperwork, not a finding about the water.</li>
+  <li><strong>Green</strong> — no open health-based violation.</li>
+  <li><strong>Grey</strong> — the state's data has not loaded, so nothing can
+    be said either way.</li>
+</ul>
+<p class="answer">
+  Only health-based violations count; monitoring and reporting violations do
+  not change the colour. (EPA records the overdue lead inventory as a
+  treatment-technique violation, which is why it gets a colour of its own
+  rather than red.) A green dot means
+  no violation is on record, not that the water has been tested for
+  everything.
+</p>
+
+<h3>Why are PFAS colours not violations?</h3>
+<p class="answer">
+  EPA set limits for six PFAS ("forever chemicals") in April 2024, but they are
+  not enforceable until 2029, and EPA has since announced a move to 2031 and a
+  possible rescission of four of them. The PFAS view divides each system's
+  highest single UCMR 5 result by the 2024 limit as a <em>screening</em> ratio:
+  it shows where PFAS was found and how much, not that a system broke a rule.
+  A grey dot in PFAS mode means the system was not sampled under UCMR 5; green
+  means it was sampled and nothing was detected.
+</p>
+
+<h3>Why is a system drawn as a hollow ring?</h3>
+<p class="answer">
+  Most systems have a mapped service area and sit at its centre. For the rest,
+  the location is estimated from the zip codes or counties they serve, so the
+  ring marks a rough area, not the utility's actual footprint.
+</p>
+
+<h3>Why are Alaska's water systems missing?</h3>
+<p class="answer">
+  For drinking water, the Sky Quant server covers a band of latitudes from 15°
+  to 50.5° north. That includes the contiguous states, Hawaii and Puerto Rico,
+  but not Alaska or Guam, so their water systems are not in the app. (Alaska's
+  SNOTEL snowpack stations are on the Supply side.)
+</p>
+
+<h3>How current is the data?</h3>
+<p class="answer">
+  Water supply: reservoir values are usually yesterday's, river gauges are
+  near real time, SNOTEL readings are daily, and forecasts follow the forecast
+  center's own schedule; each screen shows how old its data is.
+</p>
+<p class="answer">
+  Drinking water: the server refreshes each state's records about once a day, but EPA's Safe
+  Drinking Water Information System (SDWIS) itself typically runs one to three
+  months behind what states have recorded. Dates in the app are compliance and
+  sampling periods, not the day something happened, and each detail page shows
+  when its data was fetched. For the latest word on your water, your utility's
+  annual Consumer Confidence Report and your state drinking-water program are
+  the authority.
+</p>
+
+<h3>The app says "Server URL not configured"</h3>
+<p class="answer">
+  SkyQuant Water is a viewer for a Sky Quant data server, which does the
+  processing. The server address normally comes built into the app; if your
+  build has none, the app says so instead of showing an empty map. Enter the
+  address of the Sky Quant server you use (Settings is under More); the
+  same address serves both halves of the app.
+</p>
+
+<h3>The map is empty or says it is warming up</h3>
+<p class="answer">
+  Just after the server restarts it needs a few minutes to load the data; the
+  app says "warming up" and retries on its own. If a layer reports a connection
+  problem, the server is briefly unreachable — nothing needs to be reset.
+</p>
+
+<h3>Watched-system notifications arrive irregularly</h3>
+<p class="answer">
+  That is expected. There is no push server: the app checks the data itself,
+  right away while it is open, and otherwise during the background refreshes
+  iOS grants it — typically a few times a day. Combined with SDWIS's own lag,
+  a notification can be well behind the event. It is not real time and does
+  not claim to be. The first look at a newly watched system is recorded
+  silently; you are told about <em>changes</em> from then on. If nothing ever
+  arrives, check that notifications and Background App Refresh are allowed for
+  SkyQuant Water in the iOS Settings app.
+</p>
+
+<h3>Where does the data come from?</h3>
+<p class="answer">
+  Water supply: the Bureau of Reclamation, the US Geological Survey, the
+  Natural Resources Conservation Service (SNOTEL), the National Snow and Ice
+  Data Center (SNODAS), NASA GRACE-FO via the National Drought Mitigation
+  Center (groundwater), the Colorado Basin River Forecast Center, the US Army
+  Corps of Engineers, the California Data Exchange Center and the Texas Water
+  Development Board.
+</p>
+<p class="answer">
+  Drinking water: EPA's Safe Drinking Water Information System (via the
+  Envirofacts service) for systems, violations and lead and copper results;
+  EPA Office of Research and Development's community water system service-area
+  boundaries (about 44,600 areas nationally); EPA's fifth Unregulated
+  Contaminant Monitoring Rule (UCMR 5) for PFAS; and the US Census Bureau's
+  Gazetteer files for approximate zip and county locations. The app reads them
+  through its operator's Sky Quant server. More at
+  <a href="https://www.epa.gov/ground-water-and-drinking-water">epa.gov</a>.
+</p>
+
+<h3>A system is in the wrong place, or "Find my water system" picked the wrong one</h3>
+<p class="answer">
+  Service-area boundaries are EPA's best estimate and are not exact, and
+  approximate (hollow-ring) systems are placed by zip or county. Please report
+  it on the issue tracker below with the system's name and PWSID, the state,
+  and where you expected it — no need to share your exact address.
+</p>
+
+<h2>Contact</h2>
+<p>
+  Questions, bug reports and feature requests go to the project's issue
+  tracker on GitHub:
+</p>
+<ul>
+  <li><a href="https://github.com/KyleSchaller/skyquant-support/issues">github.com/KyleSchaller/skyquant-support/issues</a></li>
+</ul>
+<p>
+  A useful report says which system or screen you were looking at, what you
+  expected, and what the app showed instead — plus your iOS version and
+  device.
+</p>
+
+<h2>Privacy</h2>
+<p>
+  SkyQuant Water collects no personal data: no accounts, analytics or
+  advertising, and your precise location never leaves your device. The app
+  requests only the map area in view from its server, which does not keep a
+  record of the app's requests. The full policy is here:
+  <a href="privacy.html">Privacy Policy</a>.
+</p>
+
+<footer>
+  SkyQuant Water — support page. Last updated December 24, 2026.
+  <br><a href="../">All SkyQuant apps</a>
+</footer>
+
+</body>
+</html>

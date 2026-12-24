@@ -1,0 +1,32 @@
+name: Problem or question
+description: Something is wrong, or you need help with a SkyQuant app.
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Please leave out your address, exact location, and any server address you entered in an app.
+  - type: dropdown
+    id: app
+    attributes:
+      label: Which app?
+      options:
+        - SkyQuant SD
+        - SkyQuant Water
+        - SkyQuant LOS
+        - SkyQuant RF
+        - SkyQuant Audio
+        - SkyQuant AR
+        - SkyQuant Inflight
+        - SkyQuant InOrbit
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: iPhone or iPad model, iOS version, app version
+      description: The app version is in the app's Settings, under About.

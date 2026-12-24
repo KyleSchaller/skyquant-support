@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyQuant InOrbit — Support</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1c1c1e;
+    --muted: #5c5c64;
+    --rule: #d9d9e0;
+    --link: #0a58c7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131316;
+      --fg: #ececf0;
+      --muted: #a0a0aa;
+      --rule: #34343c;
+      --link: #7fb4ff;
+    }
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto;
+    padding: 2rem 1.15rem 3.5rem;
+    max-width: 40em;
+    background: var(--bg);
+    color: var(--fg);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+  }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 .2rem; }
+  h2 {
+    font-size: 1.15rem;
+    margin: 2.2rem 0 .6rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+  }
+  h3 { font-size: 1rem; margin: 1.4rem 0 .3rem; }
+  p, ul { margin: 0 0 1rem; }
+  ul { padding-left: 1.3rem; }
+  li { margin-bottom: .4rem; }
+  a { color: var(--link); }
+  .tagline { color: var(--muted); margin: 0 0 1.6rem; font-size: 1.02rem; }
+  .answer { margin-top: 0; }
+  code { font-size: .92em; }
+  footer {
+    margin-top: 2.6rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: .9rem;
+  }
+</style>
+</head>
+<body>
+
+<h1>SkyQuant InOrbit — Support</h1>
+<p class="tagline">Ride along with any tracked satellite in 3-D.</p>
+
+<p>
+  SkyQuant InOrbit opens on a 3-D globe with every tracked satellite as a dot
+  coloured by orbit (low Earth orbit, medium Earth orbit, navigation,
+  geostationary). Tap a dot — or a row on the searchable Table screen — for a
+  short description of the satellite and its orbit, then
+  <strong>Enter Orbit View</strong> to see the Earth from that satellite's
+  live position: a lit globe with the real day/night line, the latest
+  weather-satellite imagery, its orbit and ground track, an optional sensor
+  beam and footprint, and a cockpit-style display of speed, altitude, period
+  and inclination. Positions are computed on your device from public orbital
+  elements (TLEs) with the standard SGP4 model; the element sets and imagery
+  come from a SkyQuant server, and the app is its client.
+</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>The status line says "No SkyQuant server set"</h3>
+<p class="answer">
+  SkyQuant InOrbit connects to its operator's SkyQuant server by default — the
+  address is built into the app, so normally there is nothing to set up. This
+  message means the build carries no address, or a server address typed in
+  Settings is not a valid <code>https://</code> URL. Open Settings (the gear),
+  clear the field or fix the address, and tap Done. iOS blocks plain
+  <code>http://</code> connections to public hosts. "Use built-in server"
+  switches back.
+</p>
+
+<h3>"Couldn't load element sets"</h3>
+<p class="answer">
+  The app could not download the orbital elements from the server: no network
+  connection, the server is down, or (if you entered one) the server address
+  in Settings is wrong. Pull down on the Table, or tap the refresh arrow, to
+  try again. Without element sets there is nothing to show.
+</p>
+
+<h3>Where is the "Visible overhead" list?</h3>
+<p class="answer">
+  It is on the <strong>Table</strong> screen only, and only after you allow
+  location the first time the Table opens. It lists satellites more than 10°
+  above your horizon, so it hides itself when it is empty — when you declined
+  location, when the server could not answer, or when nothing is that high.
+  To allow location later: iOS Settings ▸ Privacy &amp; Security ▸ Location
+  Services ▸ SkyQuant InOrbit ▸ While Using the App. Everything else in the
+  app works without it.
+</p>
+
+<h3>The weather imagery covers only part of the Earth</h3>
+<p class="answer">
+  The GeoColor layer drapes the latest images the server has from the GOES-18
+  and GOES-19 satellites over the Americas and, between about 15°N and
+  50.5°N, a band around the rest of the planet from Meteosat, MTG and
+  Himawari. Outside that coverage you see the Blue Marble map underneath.
+  Each image is fetched separately and refreshed every five minutes, so a
+  region can appear a little later than the others or be missing when the
+  server has no recent frame for it. Night-side imagery is darker by nature.
+</p>
+
+<h3>Starlink satellites are missing</h3>
+<p class="answer">
+  Starlink is about ten thousand satellites, so it is off by default. Turn on
+  <em>Include Starlink</em> in Settings or the Starlink chip on the Map. With
+  it on the app uses noticeably more memory and battery, and older devices may
+  feel slower.
+</p>
+
+<h3>A satellite's position does not match another tracker</h3>
+<p class="answer">
+  Positions are derived from public TLEs, which are published days apart and
+  drift as they age; satellites that are manoeuvring or re-entering drift
+  fastest. Expect differences of kilometres, more for old element sets. This
+  is situational awareness, not an ephemeris-grade product, and it is not for
+  navigation, collision avoidance or flight safety.
+</p>
+
+<h3>How do I move the camera in Orbit View?</h3>
+<p class="answer">
+  Choose the camera mode: <em>Along track</em>, <em>Nadir</em>, or — with
+  the Beam layer on — <em>Boresight</em>. Pinch to pull the camera back behind the satellite (chase view) and
+  double-tap to ride along again. On the Map, drag to spin the globe and
+  pinch to zoom.
+</p>
+
+<h3>The beam footprint says "clipped at limb"</h3>
+<p class="answer">
+  Part of the beam misses the Earth, so the footprint stops at the horizon as
+  seen from the satellite and no volume is shown — the cone is unbounded on
+  that side. Reduce the off-nadir angle or the width.
+</p>
+
+<h3>Where does the airspace come from?</h3>
+<p class="answer">
+  The Airspace layer (off by default, Orbit View only) draws FAA Class B, C,
+  D and E airspace and special-use airspace for the United States from a
+  static FAA boundary file on the server. It is a full chart for context,
+  not current or altitude-filtered, and not for navigation or flight safety.
+</p>
+
+<h3>What do the descriptions mean?</h3>
+<p class="answer">
+  Well-known satellites have a short description from a table built into the
+  app. Others are described by their name family (Starlink, GPS, a rocket
+  body, debris and so on), or — marked "inferred from orbit" — only from the
+  shape of their orbit. Inferred descriptions are deliberately generic.
+</p>
+
+<h2>Credits</h2>
+<ul>
+  <li>Orbital elements: <a href="https://celestrak.org">CelesTrak</a>, via the SkyQuant server.</li>
+  <li>Weather imagery: NOAA GOES-18 and GOES-19; EUMETSAT Meteosat and MTG; JMA Himawari — processed by the SkyQuant server.</li>
+  <li>Earth map: NASA Blue Marble (NASA Earth Observatory / Visible Earth, public domain), with country and state boundaries from <a href="https://www.naturalearthdata.com">Natural Earth</a> (public domain).</li>
+  <li>Airspace: U.S. Federal Aviation Administration.</li>
+</ul>
+
+<h2>Contact</h2>
+<p>
+  Questions, bug reports and feature requests go to the project's issue
+  tracker on GitHub:
+</p>
+<ul>
+  <li><a href="https://github.com/KyleSchaller/skyquant-support/issues">github.com/KyleSchaller/skyquant-support/issues</a></li>
+</ul>
+<p>
+  A useful report names the satellite (and its NORAD number), the screen and
+  layers you had on, what you expected and what the app showed instead — plus
+  your iOS version and device. If you pointed the app at your own server,
+  please leave its address out of a public report.
+</p>
+
+<h2>Privacy</h2>
+<p>
+  SkyQuant InOrbit collects no personal data. Location is used only for the
+  "Visible overhead" list, rounded to about 1 km. The full policy is here:
+  <a href="privacy.html">Privacy Policy</a>.
+</p>
+
+<footer>
+  SkyQuant InOrbit — support page. Last updated December 24, 2026.
+  <br><a href="../">All SkyQuant apps</a>
+</footer>
+
+</body>
+</html>

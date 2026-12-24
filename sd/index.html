@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyQuant SD — Support</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1c1c1e;
+    --muted: #5c5c64;
+    --rule: #d9d9e0;
+    --link: #0a58c7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131316;
+      --fg: #ececf0;
+      --muted: #a0a0aa;
+      --rule: #34343c;
+      --link: #7fb4ff;
+    }
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto;
+    padding: 2rem 1.15rem 3.5rem;
+    max-width: 40em;
+    background: var(--bg);
+    color: var(--fg);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+  }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 .2rem; }
+  h2 {
+    font-size: 1.15rem;
+    margin: 2.2rem 0 .6rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+  }
+  h3 { font-size: 1rem; margin: 1.4rem 0 .3rem; }
+  p, ul { margin: 0 0 1rem; }
+  ul { padding-left: 1.3rem; }
+  li { margin-bottom: .4rem; }
+  a { color: var(--link); }
+  .tagline { color: var(--muted); margin: 0 0 1.6rem; font-size: 1.02rem; }
+  .answer { margin-top: 0; }
+  footer {
+    margin-top: 2.6rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: .9rem;
+  }
+</style>
+</head>
+<body>
+
+<h1>SkyQuant SD — Support</h1>
+<p class="tagline">Real-time weather and coastal conditions for San Diego County.</p>
+
+<p>
+  SkyQuant SD is a single live map of San Diego County. It layers GOES
+  satellite imagery and NEXRAD weather radar over the county, adds beach water
+  quality from the San Diego County Department of Environmental Health, the
+  Tijuana River plume forecast, and a wildlife radar mode that shows birds,
+  bats and insects in the radar returns.
+  A time slider moves the imagery through the last six hours and, for the
+  forecast layers, the next six.
+</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>The map says it is connecting, or a layer is blank</h3>
+<p class="answer">
+  The app draws live data and needs a working network connection to its data
+  server. If you are on a weak connection or the server is briefly
+  unreachable, the affected layer reports the problem and keeps retrying —
+  nothing needs to be reset. A blank layer can also be the honest answer: the
+  radar and satellite layers deliberately draw nothing ahead of the current
+  time unless the layer is a forecast, and the app labels that on screen.
+</p>
+
+<h3>Why do some layers show a disclaimer?</h3>
+<p class="answer">
+  The Tijuana River plume and pathogen-risk layers are experimental research
+  model output, not public-health guidance. They are shown with the modelling
+  group's own disclaimer, and they are not a substitute for official beach
+  postings or closures. For swimming decisions, use the county's own beach
+  status — which the app also displays.
+</p>
+
+<h3>Home-beach notifications arrive irregularly</h3>
+<p class="answer">
+  That is expected. There is no push server: the app asks iOS for an
+  opportunistic background check, which iOS schedules a few times a day based
+  on how you actually use the app, and the check also runs immediately
+  whenever the app is open. Lab samples are published roughly daily and a
+  status change is rarer still, so a notification may be hours behind the
+  posting. The feature is not, and does not claim to be, real time.
+</p>
+
+<h3>Notifications are not arriving at all</h3>
+<p class="answer">
+  Check that a home beach is selected in Settings and that notifications are
+  allowed for SkyQuant SD in the iOS Settings app. Only beaches that the
+  county publishes samples for can be chosen as a home beach. Note that the
+  first reading after you pick a beach is recorded silently — you are notified
+  about <em>changes</em> from then on, not about what was already posted.
+</p>
+
+<h3>Where does the data come from?</h3>
+<p class="answer">
+  Public sources: NOAA/NESDIS GOES satellite imagery, NEXRAD and MRMS radar
+  and the HRRR forecast model from NOAA, San Diego County DEH beach water quality, and research plume and pathogen models
+  from UCSD/SCCOOS. The app reads them through its operator's Sky Quant data
+  server, which does the processing.
+</p>
+
+<h2>Contact</h2>
+<p>
+  Questions, bug reports and feature requests go to the project's issue
+  tracker on GitHub:
+</p>
+<ul>
+  <li><a href="https://github.com/KyleSchaller/skyquant-support/issues">github.com/KyleSchaller/skyquant-support/issues</a></li>
+</ul>
+<p>
+  A useful report says what you were looking at, what you expected, and what
+  the app showed instead — plus your iOS version and device.
+</p>
+
+<h2>Privacy</h2>
+<p>
+  SkyQuant SD collects no personal data. The full policy is here:
+  <a href="privacy.html">Privacy Policy</a>.
+</p>
+
+<footer>
+  SkyQuant SD — support page. Last updated September 12, 2026.
+  <br><a href="../">All SkyQuant apps</a>
+</footer>
+
+</body>
+</html>

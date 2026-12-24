@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyQuant AR — Support</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1c1c1e;
+    --muted: #5c5c64;
+    --rule: #d9d9e0;
+    --link: #0a58c7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131316;
+      --fg: #ececf0;
+      --muted: #a0a0aa;
+      --rule: #34343c;
+      --link: #7fb4ff;
+    }
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto;
+    padding: 2rem 1.15rem 3.5rem;
+    max-width: 40em;
+    background: var(--bg);
+    color: var(--fg);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+  }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 .2rem; }
+  h2 {
+    font-size: 1.15rem;
+    margin: 2.2rem 0 .6rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+  }
+  h3 { font-size: 1rem; margin: 1.4rem 0 .3rem; }
+  p, ul { margin: 0 0 1rem; }
+  ul { padding-left: 1.3rem; }
+  li { margin-bottom: .4rem; }
+  a { color: var(--link); }
+  .tagline { color: var(--muted); margin: 0 0 1.6rem; font-size: 1.02rem; }
+  .answer { margin-top: 0; }
+  code { font-size: .92em; }
+  footer {
+    margin-top: 2.6rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: .9rem;
+  }
+</style>
+</head>
+<body>
+
+<h1>SkyQuant AR — Support</h1>
+<p class="tagline">Satellite clouds, radar, aircraft and satellites, drawn on the live sky.</p>
+
+<p>
+  Point your iPhone or iPad at the sky and SkyQuant AR draws what is up there
+  over the camera view: cloud heights measured by geostationary weather
+  satellites, NEXRAD weather radar, nearby aircraft from ADS-B, and satellites
+  passing overhead, all placed by direction and elevation against the terrain
+  skyline around you. A panoramic sky map shows the whole 360° sky at once, and
+  a top-down map shows the same data from above. The data comes from a
+  SkyQuant server; the app is its client. It is a sky-watching and learning
+  tool, not for navigation or flight safety.
+</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Do I need to enter a server in Settings?</h3>
+<p class="answer">
+  No. SkyQuant AR connects to its operator's SkyQuant server by default — the
+  address is built into the app, so there is nothing to set up. Settings (the
+  SET button, or a long press anywhere) can point it at a different SkyQuant
+  server: enter that server's address and tap Done. Use an
+  <code>https://</code> address: iOS blocks plain <code>http://</code>
+  connections to public hosts. "Use built-in server" switches back.
+</p>
+
+<h3>Nothing appears, or it says "Waiting for GPS fix"</h3>
+<p class="answer">
+  The app needs your location before it can ask for the sky around you. Allow
+  location access when asked (or in the iOS Settings app ▸ SkyQuant AR ▸
+  Location ▸ While Using the App), then give the phone a moment to get a fix —
+  indoors that can take much longer than outside. A red "Location denied"
+  banner means access is turned off.
+</p>
+
+<h3>The picture behind the overlays is black</h3>
+<p class="answer">
+  Camera access is off, and a "Camera access is off" banner says so. Tap its
+  Open Settings button (or go to the iOS Settings app ▸ SkyQuant AR) and turn
+  Camera on. The overlays still draw without it, over a black background.
+</p>
+
+<h3>The overlays do not line up with the real sky</h3>
+<p class="answer">
+  The direction comes from the compass, which metal, magnets, a MagSafe
+  accessory or a car mount can throw off by many degrees; the app shows
+  "⚠ MAGNETIC HDG" when the compass is unreliable. Step away from metal and
+  move the phone in a figure-8 if iOS asks. Then point at a clear ridgeline,
+  hold the phone level, and use Auto-Calibrate in the pull-up tools sheet; or
+  set the heading and pitch offsets by hand in Settings ▸ AR Calibration.
+</p>
+
+<h3>It shows an error where I am, or no clouds at all</h3>
+<p class="answer">
+  Cloud heights cover the band between 15° and 50.5° north latitude around the
+  world; outside it the server answers with an error. Radar covers the United
+  States, and aircraft depend on volunteer ADS-B receivers near you. A clear
+  sky shows no clouds, and the app says so when the only clouds it found are
+  hidden behind the mountains around you.
+</p>
+
+<h3>How current are the clouds?</h3>
+<p class="answer">
+  Satellite cloud heights arrive several minutes after each scan. When the
+  server has a short-term forecast for the present moment, the app shows it and
+  labels it NOWCAST, refreshing every minute; otherwise it refreshes every ten
+  minutes. Satellite heights are estimates, and the red "inbound cloud" arrival
+  times are an experimental extrapolation of cloud motion, not a forecast to
+  rely on.
+</p>
+
+<h3>"Camera likely inside cloud"</h3>
+<p class="answer">
+  The satellite data puts a cloud layer at your own altitude, as on a
+  mountaintop in fog. The overlay is not meaningful then, and the banner says
+  so.
+</p>
+
+<h3>Where does the data come from?</h3>
+<p class="answer">
+  Cloud-top heights come from NOAA's GOES-18 and GOES-19 satellites over the
+  Americas, and from Japan's Himawari-9 and EUMETSAT's Meteosat satellites
+  elsewhere. Radar is NOAA's NEXRAD (WSR-88D) network. Aircraft data:
+  <a href="https://adsb.fi">adsb.fi</a>, a community network of ADS-B
+  receivers. Satellite positions are computed from published orbital
+  elements. The terrain skyline is computed from SRTM
+  elevation data. None of it is for navigation or flight safety.
+</p>
+
+<h3>An error banner appears</h3>
+<p class="answer">
+  The banner repeats what went wrong: the server's own message, an HTTP status
+  or a timeout. Check your connection (and, if you entered one, the server
+  address in Settings) and tap Refresh in the pull-up tools sheet. The STAT
+  button shows whether the server and its data feeds are up.
+</p>
+
+<h2>Contact</h2>
+<p>
+  Questions, bug reports and feature requests go to the project's issue
+  tracker on GitHub:
+</p>
+<ul>
+  <li><a href="https://github.com/KyleSchaller/skyquant-support/issues">github.com/KyleSchaller/skyquant-support/issues</a></li>
+</ul>
+<p>
+  A useful report says roughly where you were (a city or region is enough),
+  which way you were pointing, what you expected and what the app showed
+  instead — plus your iOS version and device. If you pointed the app at your
+  own server, please leave its address out of a public report.
+</p>
+
+<h2>Privacy</h2>
+<p>
+  SkyQuant AR collects no personal data. Your location is sent to the server
+  only to fetch the sky around you, and the camera image never leaves your
+  device. The full policy is here:
+  <a href="privacy.html">Privacy Policy</a>.
+</p>
+
+<footer>
+  SkyQuant AR — support page. Last updated December 24, 2026.
+  <br><a href="../">All SkyQuant apps</a>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyQuant Audio — Privacy Policy</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1c1c1e;
+    --muted: #5c5c64;
+    --rule: #d9d9e0;
+    --link: #0a58c7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131316;
+      --fg: #ececf0;
+      --muted: #a0a0aa;
+      --rule: #34343c;
+      --link: #7fb4ff;
+    }
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto;
+    padding: 2rem 1.15rem 3.5rem;
+    max-width: 40em;
+    background: var(--bg);
+    color: var(--fg);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+  }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 .2rem; }
+  h2 {
+    font-size: 1.15rem;
+    margin: 2.2rem 0 .6rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+  }
+  p, ul { margin: 0 0 1rem; }
+  ul { padding-left: 1.3rem; }
+  li { margin-bottom: .4rem; }
+  a { color: var(--link); }
+  .effective { color: var(--muted); margin: 0 0 1.6rem; font-size: 1.02rem; }
+  .lede { font-size: 1.05rem; }
+  footer {
+    margin-top: 2.6rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: .9rem;
+  }
+</style>
+</head>
+<body>
+
+<h1>SkyQuant Audio — Privacy Policy</h1>
+<p class="effective">Effective December 24, 2026</p>
+
+<p class="lede">
+  <strong>SkyQuant Audio collects no personal data.</strong> There are no
+  accounts, no analytics, no advertising and no tracking of any kind. Your
+  recordings stay on your device. The one exception is a clip you choose to
+  send with <em>Find aircraft</em>, which is analysed and then discarded.
+</p>
+
+<h2>What the app does not do</h2>
+<ul>
+  <li>
+    <strong>No data collection.</strong> The developer does not keep your
+    name, email address, contacts, photos, recordings, location, device
+    identifiers, or any other personal information.
+  </li>
+  <li>
+    <strong>No analytics or advertising.</strong> There is no usage analytics,
+    no crash-reporting service, no advertising identifier and no advertising
+    network.
+  </li>
+  <li>
+    <strong>No tracking.</strong> Nothing about you is linked to data from
+    other apps or websites, and nothing is shared with data brokers.
+  </li>
+  <li>
+    <strong>No third-party SDKs.</strong> The app is built with Apple's own
+    frameworks only.
+  </li>
+  <li>
+    <strong>No accounts.</strong> There is nothing to sign up for and nothing
+    to log in to.
+  </li>
+</ul>
+
+<h2>The microphone</h2>
+<p>
+  The app asks for microphone access to draw the live spectrogram and to
+  record when you press Record. The live spectrogram is computed on the device
+  and is not saved or sent anywhere. While a recording is running it continues
+  with the screen locked or the app in the background, and iOS shows its
+  microphone indicator the whole time.
+</p>
+<p>
+  Each recording is saved as two files in the app's own Documents folder on
+  your device: the audio (a WAV file) and a small description file (JSON)
+  holding its start time, its length, the audio level, the iPhone or iPad
+  model and iOS version it was made on, the input it used, any title or notes
+  you typed, and — if you turned location tagging on — where it was made. The
+  folder is visible to you in the Files app. Files leave the device only if you
+  share them yourself (the share button, or the Files app) or send a clip with
+  Find aircraft. Deleting a recording in the app deletes its files.
+</p>
+
+<h2>Location</h2>
+<p>
+  Location is optional and off until you turn on "Tag recordings with
+  location" in Settings. The app then asks for location access while in use
+  and takes one position fix when you press Record. That position is stored
+  only in that recording's description file on your device. The app does not
+  follow your location and does not read it at any other time.
+</p>
+
+<h2>Find aircraft — the one thing the app sends</h2>
+<p>
+  <em>Find aircraft</em>, on a recording's review screen, asks which aircraft
+  flew past while you were recording. It runs only when you tap it, and the
+  first time it asks your consent. It needs a recording with a location.
+</p>
+<p>
+  When you tap it, the app sends one HTTPS request to one server: by default
+  its operator's SkyQuant server, whose address is built into the app; or a
+  different SkyQuant server, if you entered one in Settings. The request
+  carries:
+</p>
+<ul>
+  <li>
+    the audio of that recording only — the whole recording, or a part of it,
+    reduced to about 8 kHz mono and at most 10 minutes long;
+  </li>
+  <li>
+    the exact time the clip starts, the recording's latitude and longitude (to
+    six decimal places, as recorded), and its altitude and timing uncertainty
+    when known. These travel in the request's web address; the audio is the
+    body of the request.
+  </li>
+</ul>
+<p>
+  The built-in server uses the clip only to answer that request: it compares
+  the sound with public aircraft position reports (ADS-B) near that place and
+  time, sends back the result, and deletes the audio — it is written to a
+  temporary folder for the analysis and removed on every outcome. The server
+  keeps no copy of the audio, the location or the result, and records nothing
+  about the request beyond an outcome line that contains no coordinates, no
+  audio and no IP address. As with any request to any web server, it
+  transiently sees standard connection metadata, including the IP address the
+  request came from; that address is used briefly in memory to limit how often
+  the analysis can run, and is not stored.
+</p>
+<p>
+  The answer is saved beside the recording on your device (a
+  <code>.flyover.json</code> file) and is deleted with it. If you point the app
+  at a different server in Settings, that server receives the same request and
+  its operator may keep ordinary request logs, including the web address with
+  the time and coordinates above; that is governed by that operator's own
+  policies, not by this one.
+</p>
+<p>
+  The app also asks the same server for its limits (the clip lengths, the area
+  and the time span it can analyse) when you open a recording's review screen
+  and when you tap "Test connection" in Settings. That request carries no
+  audio, no location and no other data about you.
+</p>
+
+<h2>Settings stored on your device</h2>
+<p>
+  Your preferences — the analysis preset, the decibel range and frequency
+  scale, whether to keep the screen awake, whether to tag recordings with
+  location, a server address if you entered one, and whether you have already
+  agreed to Find aircraft's consent prompt — are saved on your device using the
+  system preferences store (iOS <em>UserDefaults</em>). They are not uploaded
+  and are removed when you delete the app.
+</p>
+
+<h2>No selling or sharing</h2>
+<p>
+  No data is sold, rented, traded or shared with third parties, for
+  advertising or for anything else.
+</p>
+
+<h2>Children's privacy</h2>
+<p>
+  The app collects no personal information from anyone, including children
+  under 13.
+</p>
+
+<h2>Changes to this policy</h2>
+<p>
+  If this policy changes, the updated version is posted at this URL with a new
+  effective date. Material changes will be reflected here before or at the
+  time they take effect.
+</p>
+
+<h2>Contact</h2>
+<p>
+  Questions about this policy can be raised on the project's issue tracker:
+  <a href="https://github.com/KyleSchaller/skyquant-support/issues">github.com/KyleSchaller/skyquant-support/issues</a>.
+</p>
+
+<footer>
+  <a href="index.html">Support</a> &middot; SkyQuant Audio privacy policy,
+  effective December 24, 2026.
+</footer>
+
+</body>
+</html>

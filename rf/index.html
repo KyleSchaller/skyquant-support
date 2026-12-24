@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyQuant RF — Support</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1c1c1e;
+    --muted: #5c5c64;
+    --rule: #d9d9e0;
+    --link: #0a58c7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131316;
+      --fg: #ececf0;
+      --muted: #a0a0aa;
+      --rule: #34343c;
+      --link: #7fb4ff;
+    }
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto;
+    padding: 2rem 1.15rem 3.5rem;
+    max-width: 40em;
+    background: var(--bg);
+    color: var(--fg);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+  }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 .2rem; }
+  h2 {
+    font-size: 1.15rem;
+    margin: 2.2rem 0 .6rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+  }
+  h3 { font-size: 1rem; margin: 1.4rem 0 .3rem; }
+  p, ul { margin: 0 0 1rem; }
+  ul { padding-left: 1.3rem; }
+  li { margin-bottom: .4rem; }
+  a { color: var(--link); }
+  .tagline { color: var(--muted); margin: 0 0 1.6rem; font-size: 1.02rem; }
+  .answer { margin-top: 0; }
+  code { font-size: .92em; }
+  footer {
+    margin-top: 2.6rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: .9rem;
+  }
+</style>
+</head>
+<body>
+
+<h1>SkyQuant RF — Support</h1>
+<p class="tagline">RF coverage and one-way link budgets over real terrain.</p>
+
+<p>
+  SkyQuant RF plans one-way radio links. Tap the map or the 3-D globe to place
+  a transmitter, sweep its 360° received-power coverage over terrain, then tap
+  anywhere to budget a link to a receiver at that point: a verdict on the link
+  (closes, marginal or fails, judged on the margin above your receiver
+  sensitivity), the loss breakdown, and a path-profile chart with the terrain,
+  the line of sight and the first Fresnel zone. The terrain and propagation
+  calculations run on a SkyQuant server; the app is its client.
+</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Do I need to enter a server in Settings?</h3>
+<p class="answer">
+  No. SkyQuant RF connects to its operator's SkyQuant server by default — the
+  address is built into the app, so there is nothing to set up. Settings can
+  point it at a different SkyQuant server with the RF routes (one you run
+  yourself, say): open Settings (the gear), enter that server's address and
+  tap Save. Use an <code>https://</code> address: iOS blocks plain
+  <code>http://</code> connections to public hosts. "Use built-in server"
+  switches back.
+</p>
+
+<h3>Compute coverage takes a long time, or times out</h3>
+<p class="answer">
+  A coverage sweep is real work on the server, and the first sweep in a new
+  area downloads terrain tiles before it can start. The app waits up to three
+  minutes and shows the elapsed time with a Cancel button. If it gives up, try
+  again a minute later — the tiles are usually in place by then. A shorter
+  maximum range also sweeps faster.
+</p>
+
+<h3>The verdict says the link closes, but there is no line of sight</h3>
+<p class="answer">
+  That can be right. The verdict is a radio judgement — the received power
+  against your sensitivity floor — not a line-of-sight test. A path that dips
+  just beyond the radio horizon, or grazes a ridge, loses some signal to
+  diffraction but can still close with margin to spare. The line under the
+  verdict says which case you are in: clear line of sight, diffracted over the
+  earth's bulge, or diffracted over terrain in the path.
+</p>
+
+<h3>My MSL transmitter height seems to be ignored</h3>
+<p class="answer">
+  A height measured above sea level (MSL) needs a server build that accepts it.
+  An older server ignores it and places the transmitter at 10 m above ground.
+  Heights above ground (AGL) work on any server with the RF routes. Ask your
+  server's operator which build it runs.
+</p>
+
+<h3>An error banner appears</h3>
+<p class="answer">
+  The red banner repeats what went wrong: the server's own error message, an
+  HTTP status, a timeout, or a response the app could not read. Check your
+  connection (and, if you entered one, the server address in Settings), and
+  try again. If the
+  server reports an error for a particular point or parameter set, include it
+  in a bug report.
+</p>
+
+<h3>Where do the numbers come from?</h3>
+<p class="answer">
+  The server samples terrain elevation along each path and applies the
+  propagation model you choose: Basic (free-space loss, knife-edge diffraction
+  and two-ray ground reflection), multi-edge diffraction (Deygout),
+  Longley-Rice ITM, ITU-R P.1812, Hata, COST-231 Hata or ITU-R P.530, with
+  polarization, ground type, clutter and rain where the model supports them.
+  The app shows the results; it does no propagation maths of its own. Results
+  are planning estimates, not guarantees of real-world performance.
+</p>
+
+<h2>Contact</h2>
+<p>
+  Questions, bug reports and feature requests go to the project's issue
+  tracker on GitHub:
+</p>
+<ul>
+  <li><a href="https://github.com/KyleSchaller/skyquant-support/issues">github.com/KyleSchaller/skyquant-support/issues</a></li>
+</ul>
+<p>
+  A useful report says what you set up (frequency, heights, model), where you
+  tapped, what you expected and what the app showed instead — plus your iOS
+  version and device. If you pointed the app at your own server, please leave
+  its address out of a public report.
+</p>
+
+<h2>Privacy</h2>
+<p>
+  SkyQuant RF collects no personal data. The full policy is here:
+  <a href="privacy.html">Privacy Policy</a>.
+</p>
+
+<footer>
+  SkyQuant RF — support page. Last updated October 24, 2026.
+  <br><a href="../">All SkyQuant apps</a>
+</footer>
+
+</body>
+</html>

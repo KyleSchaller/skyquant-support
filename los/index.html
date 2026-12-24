@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyQuant LOS — Support</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1c1c1e;
+    --muted: #5c5c64;
+    --rule: #d9d9e0;
+    --link: #0a58c7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131316;
+      --fg: #ececf0;
+      --muted: #a0a0aa;
+      --rule: #34343c;
+      --link: #7fb4ff;
+    }
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto;
+    padding: 2rem 1.15rem 3.5rem;
+    max-width: 40em;
+    background: var(--bg);
+    color: var(--fg);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+  }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 .2rem; }
+  h2 {
+    font-size: 1.15rem;
+    margin: 2.2rem 0 .6rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+  }
+  h3 { font-size: 1rem; margin: 1.4rem 0 .3rem; }
+  p, ul { margin: 0 0 1rem; }
+  ul { padding-left: 1.3rem; }
+  li { margin-bottom: .4rem; }
+  a { color: var(--link); }
+  .tagline { color: var(--muted); margin: 0 0 1.6rem; font-size: 1.02rem; }
+  .answer { margin-top: 0; }
+  code { font-size: .92em; }
+  footer {
+    margin-top: 2.6rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: .9rem;
+  }
+</style>
+</head>
+<body>
+
+<h1>SkyQuant LOS — Support</h1>
+<p class="tagline">Terrain line-of-sight viewsheds and path profiles.</p>
+
+<p>
+  SkyQuant LOS answers one question: from this point, at this height, what can
+  I see? Tap the map, satellite imagery or the 3-D globe to place an origin,
+  give it an altitude above ground or above sea level, choose the altitude of
+  what you are looking for the same way, set a range and compute. The visible
+  area is drawn as a 360° viewshed over real terrain; tap anywhere else for a
+  point-to-point profile with a clear-or-blocked verdict and an interactive
+  chart. The terrain and line-of-sight calculations run on a SkyQuant server;
+  the app is its client.
+</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Do I need to enter a server in Settings?</h3>
+<p class="answer">
+  No. SkyQuant LOS connects to its operator's SkyQuant server by default — the
+  address is built into the app, so there is nothing to set up. Settings can
+  point it at a different SkyQuant server with the line-of-sight routes (one
+  you run yourself, say): open Settings (the gear), enter that server's
+  address and tap Save. Use an <code>https://</code> address: iOS blocks plain
+  <code>http://</code> connections to public hosts. "Use built-in server"
+  switches back.
+</p>
+
+<h3>Compute viewshed takes a long time, or times out</h3>
+<p class="answer">
+  A viewshed is real work on the server, and the first sweep in a new area
+  downloads terrain tiles before it can start. The app waits up to eleven
+  minutes and shows the elapsed time with a Cancel button. If it gives up, try
+  again a minute later — the tiles are usually in place by then. A shorter
+  maximum range also sweeps faster.
+</p>
+
+<h3>AGL or MSL?</h3>
+<p class="answer">
+  AGL is height above the ground at that spot — an antenna on a mast, a person
+  on a ridge. MSL is an absolute altitude above mean sea level — an aircraft at
+  a flight level. The origin and the target each take either. An MSL origin
+  needs a server build that accepts it; an older server ignores it and places
+  the origin 10 m above ground.
+</p>
+
+<h3>True Earth or 4/3 Earth?</h3>
+<p class="answer">
+  True Earth gives the geometric (optical) horizon. 4/3 Earth is the standard
+  radio-propagation assumption: the atmosphere bends radio waves slightly
+  downward, so the radio horizon sits about 15 % farther out. Only the
+  curvature term changes; distances and positions stay on the real sphere.
+</p>
+
+<h3>The profile says BLOCKED where the viewshed looks visible (or the reverse)</h3>
+<p class="answer">
+  Both use the same terrain and the same test, but the viewshed samples every
+  250 m along fixed bearings while the profile samples the exact great-circle
+  path to your tap, so a point right at the edge of a ridge shadow can differ.
+  Move the target slightly to find the edge.
+</p>
+
+<h3>An error banner appears</h3>
+<p class="answer">
+  The red banner repeats what went wrong: the server's own error message, an
+  HTTP status, a timeout, or a response the app could not read. Check your
+  connection (and, if you entered one, the server address in Settings), and
+  try again. If the server reports an error for a particular point or
+  parameter set, include it in a bug report.
+</p>
+
+<h3>Where does the terrain come from?</h3>
+<p class="answer">
+  The server samples the SRTM 1-arc-second (about 30 m) global elevation
+  model along each path. It does not include buildings or trees. Results are
+  planning estimates, not guarantees of real-world visibility.
+</p>
+
+<h2>Contact</h2>
+<p>
+  Questions, bug reports and feature requests go to the project's issue
+  tracker on GitHub:
+</p>
+<ul>
+  <li><a href="https://github.com/KyleSchaller/skyquant-support/issues">github.com/KyleSchaller/skyquant-support/issues</a></li>
+</ul>
+<p>
+  A useful report says what you set up (altitudes, range, earth model), where
+  you tapped, what you expected and what the app showed instead — plus your
+  iOS version and device. If you pointed the app at your own server, please
+  leave its address out of a public report.
+</p>
+
+<h2>Privacy</h2>
+<p>
+  SkyQuant LOS collects no personal data. The full policy is here:
+  <a href="privacy.html">Privacy Policy</a>.
+</p>
+
+<footer>
+  SkyQuant LOS — support page. Last updated November 5, 2026.
+  <br><a href="../">All SkyQuant apps</a>
+</footer>
+
+</body>
+</html>

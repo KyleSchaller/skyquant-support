@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyQuant Water — Privacy Policy</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1c1c1e;
+    --muted: #5c5c64;
+    --rule: #d9d9e0;
+    --link: #0a58c7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131316;
+      --fg: #ececf0;
+      --muted: #a0a0aa;
+      --rule: #34343c;
+      --link: #7fb4ff;
+    }
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto;
+    padding: 2rem 1.15rem 3.5rem;
+    max-width: 40em;
+    background: var(--bg);
+    color: var(--fg);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+  }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 .2rem; }
+  h2 {
+    font-size: 1.15rem;
+    margin: 2.2rem 0 .6rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+  }
+  p, ul { margin: 0 0 1rem; }
+  ul { padding-left: 1.3rem; }
+  li { margin-bottom: .4rem; }
+  a { color: var(--link); }
+  .effective { color: var(--muted); margin: 0 0 1.6rem; font-size: 1.02rem; }
+  .lede { font-size: 1.05rem; }
+  footer {
+    margin-top: 2.6rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: .9rem;
+  }
+</style>
+</head>
+<body>
+
+<h1>SkyQuant Water — Privacy Policy</h1>
+<p class="effective">Effective December 24, 2026</p>
+
+<p class="lede">
+  <strong>SkyQuant Water collects no personal data.</strong> There are no
+  accounts, no analytics, no advertising and no tracking of any kind. If you
+  use "Find my water system", your precise location is used on your device and
+  never sent anywhere. The water-supply half of the app (reservoirs, rivers,
+  snow, groundwater and forecasts) needs no permissions at all.
+</p>
+
+<h2>What the app does not do</h2>
+<ul>
+  <li>
+    <strong>No data collection.</strong> The app does not ask for, gather or
+    transmit your name, email address, contacts, photos, device identifiers, or
+    any other personal information, and your precise location never leaves
+    your device.
+  </li>
+  <li>
+    <strong>No analytics or advertising.</strong> There is no usage analytics,
+    no crash-reporting service, no advertising identifier and no advertising
+    network.
+  </li>
+  <li>
+    <strong>No tracking.</strong> Nothing about you is linked to data from
+    other apps or websites, and nothing is shared with data brokers.
+  </li>
+  <li>
+    <strong>No third-party SDKs.</strong> The app is built with Apple's own
+    frameworks only. No third-party analytics, attribution, advertising or
+    social-login library is bundled.
+  </li>
+  <li>
+    <strong>No accounts.</strong> There is nothing to sign up for, nothing to
+    log in to, and no profile stored anywhere.
+  </li>
+</ul>
+
+<h2>Precise location — only when you ask, and it stays on your device</h2>
+<p>
+  The app asks for location permission <strong>only when you tap "Find my
+  water system"</strong>, and only "while using the app". If you never tap it,
+  the app never asks and never uses your location. If you decline, everything
+  else works as before.
+</p>
+<ul>
+  <li>
+    Your coordinate is matched against the water systems' service-area
+    boundaries <strong>on your device</strong>. It is never sent to any server,
+    never stored, and never written to the app's settings.
+  </li>
+  <li>
+    To have those boundaries to match against, the app asks its operator's
+    server for the map data in a <strong>1° area around you</strong> (roughly
+    100 km across) — exactly the request the app makes when you pan the map to
+    that area yourself. The request does not mark itself as a location lookup
+    and carries nothing finer than that 1° area.
+  </li>
+  <li>
+    The app does no reverse geocoding: it does not turn your location into an
+    address, and it does not send your location to Apple's or anyone else's
+    geocoding service.
+  </li>
+</ul>
+
+<h2>Settings stored on your device</h2>
+<p>
+  Your preferences — a server address if you entered one, your map and list
+  choices, and the water systems you watch — are saved on your device using the system
+  preferences store (iOS <em>UserDefaults</em>). The watched-systems feature
+  also remembers, on the device, the last status and open violations it saw for
+  each watched system, so that it can tell a change from a first look. All of
+  it stays on the device, is covered by your device's own backup and
+  encryption, and is removed when you delete the app. None of it is uploaded.
+</p>
+
+<h2>Data the app fetches</h2>
+<p>
+  To draw its maps, lists and detail pages, the app requests public data over
+  HTTPS from its operator's Sky Quant server. For drinking water: water systems
+  in the map area on screen, their service-area boundaries, and a selected
+  system's details — from public datasets published by the US Environmental
+  Protection Agency (SDWIS, UCMR 5 and EPA's water-system service-area
+  boundaries) and the US Census Bureau. For water supply: the same server's
+  reservoir, river-gauge, snowpack, snow-cover, groundwater and forecast feeds,
+  and a selected station's or reservoir's history — from the Bureau of
+  Reclamation, the US Geological Survey, the Natural Resources Conservation
+  Service, the National Snow and Ice Data Center, the Colorado Basin River
+  Forecast Center, the US Army Corps of Engineers, the California Data Exchange
+  Center, the Texas Water Development Board and NASA. The server collects and
+  relays all of it — the app does not contact those agencies itself, and it
+  makes no network requests to anyone else. The requests carry no personal
+  information and no identifier for you or your device — only the map area in
+  view, or the feed, station or system being asked for.
+</p>
+<p>
+  As with any request to any web server, that server transiently sees standard
+  connection metadata, including the IP address the request came from, because
+  it needs it to send the answer back. SkyQuant does not keep a record of the
+  app's requests: the address is not stored, not used to identify users, not
+  associated with any account or profile (there are none), not combined with
+  other data to build a profile, and not sold or shared with third parties.
+</p>
+
+<h2>Notifications</h2>
+<p>
+  Watched-system notifications are generated <strong>locally on your
+  device</strong>. No push service, no device token and no server-side
+  subscription list is involved: the app checks the data itself — while it is
+  open, and during the background refreshes iOS grants it — and posts a local
+  notification when a watched system gains a new open health-based violation
+  or changes status. Nobody is told which systems you watch; the list is stored
+  only on your device. Notification permission is requested only when you
+  first watch a system.
+</p>
+
+<h2>No selling or sharing</h2>
+<p>
+  No data is sold, rented, traded or shared with third parties, for
+  advertising or for anything else. There is no data to sell.
+</p>
+
+<h2>Children's privacy</h2>
+<p>
+  The app collects no personal information from anyone, including children
+  under 13. Because nothing is collected, nothing about a child is stored,
+  used or disclosed.
+</p>
+
+<h2>Changes to this policy</h2>
+<p>
+  If this policy changes, the updated version is posted at this URL with a new
+  effective date. Material changes will be reflected here before or at the
+  time they take effect.
+</p>
+
+<h2>Contact</h2>
+<p>
+  Questions about this policy can be raised on the project's issue tracker:
+  <a href="https://github.com/KyleSchaller/skyquant-support/issues">github.com/KyleSchaller/skyquant-support/issues</a>.
+</p>
+
+<footer>
+  <a href="index.html">Support</a> &middot; SkyQuant Water privacy policy,
+  effective December 24, 2026.
+</footer>
+
+</body>
+</html>

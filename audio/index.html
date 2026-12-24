@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyQuant Audio — Support</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1c1c1e;
+    --muted: #5c5c64;
+    --rule: #d9d9e0;
+    --link: #0a58c7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131316;
+      --fg: #ececf0;
+      --muted: #a0a0aa;
+      --rule: #34343c;
+      --link: #7fb4ff;
+    }
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto;
+    padding: 2rem 1.15rem 3.5rem;
+    max-width: 40em;
+    background: var(--bg);
+    color: var(--fg);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+  }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 .2rem; }
+  h2 {
+    font-size: 1.15rem;
+    margin: 2.2rem 0 .6rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+  }
+  h3 { font-size: 1rem; margin: 1.4rem 0 .3rem; }
+  p, ul { margin: 0 0 1rem; }
+  ul { padding-left: 1.3rem; }
+  li { margin-bottom: .4rem; }
+  a { color: var(--link); }
+  .tagline { color: var(--muted); margin: 0 0 1.6rem; font-size: 1.02rem; }
+  .answer { margin-top: 0; }
+  code { font-size: .92em; }
+  footer {
+    margin-top: 2.6rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: .9rem;
+  }
+</style>
+</head>
+<body>
+
+<h1>SkyQuant Audio — Support</h1>
+<p class="tagline">A live microphone spectrogram, recordings with an accurate time, and the aircraft that flew past.</p>
+
+<p>
+  SkyQuant Audio draws a live spectrogram from your iPhone or iPad microphone
+  and records WAV audio with an accurate UTC start time and, if you allow it,
+  the place it was made. Three analysis presets cover the full audible range,
+  the voice band, and a <em>Flyover</em> view of 40–450 Hz tuned to aircraft
+  engine and propeller tones. The review screen plays a recording back at 1×,
+  2× or 4× and can loop a box drawn on the spectrogram, filtered to its
+  frequency range. <em>Find aircraft</em> sends a clip of a recording to its
+  operator's SkyQuant server, which compares its Doppler sweeps with public
+  ADS-B aircraft position reports and draws the matching aircraft on the
+  spectrogram.
+</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Where are my recordings?</h3>
+<p class="answer">
+  In the app's own folder on your device: open the Files app ▸ On My iPhone
+  (or iPad) ▸ SkyQuant Audio. Each recording is a <code>.wav</code> file and a
+  <code>.json</code> description file with the same name
+  (<code>SQA_20261206T153012Z</code> is the UTC start time). Share or delete
+  them from the app's recordings list, or from Files. Deleting the app deletes
+  them, so copy out anything you want to keep.
+</p>
+
+<h3>The spectrogram is blank, or says microphone access is off</h3>
+<p class="answer">
+  The app needs microphone permission: Settings ▸ Privacy &amp; Security ▸
+  Microphone ▸ SkyQuant Audio. If another app or a phone call has the audio,
+  the live screen says so and offers Resume.
+</p>
+
+<h3>My recording stopped by itself</h3>
+<p class="answer">
+  A phone call, Siri, an alarm, or plugging in or unplugging headphones or
+  another audio input stops the recording, so that each file is one
+  continuous stretch of audio. What was recorded up to that point is kept.
+  Recording does continue with the screen locked.
+</p>
+
+<h3>A recording shows as "recovered"</h3>
+<p class="answer">
+  The app was closed by iOS (or crashed) while it was recording. The audio up
+  to that moment is kept and its description is repaired the next time the
+  list loads, with a note saying it was interrupted.
+</p>
+
+<h3>Find aircraft says the recording has no location</h3>
+<p class="answer">
+  Find aircraft needs to know where you were. Turn on Settings ▸ Tag
+  recordings with location (and allow location access) <em>before</em>
+  recording; a location cannot be added to a recording afterwards.
+</p>
+
+<h3>Find aircraft found nothing</h3>
+<p class="answer">
+  The server can only match aircraft it has position reports for, so a
+  recording must be:
+</p>
+<ul>
+  <li>made in the contiguous United States or just around it;</li>
+  <li>
+    from the last 25 hours or so — the server keeps aircraft positions for
+    about a day, so older recordings cannot be matched;
+  </li>
+  <li>between 60 seconds and 10 minutes long (a longer recording sends the
+    part you are looking at).</li>
+</ul>
+<p class="answer">
+  Aircraft positions come from <a href="https://adsb.fi">adsb.fi</a>.
+  Propeller aircraft match far better than jets: their engine
+  and propeller tones draw clean lines that bend as they fly past, while a
+  jet's noise is mostly a broad roar. Wind, rain, traffic and a mains hum can
+  hide a pass. Aircraft without ADS-B cannot be matched at all.
+</p>
+
+<h3>Find aircraft says "too fresh" and waits</h3>
+<p class="answer">
+  Aircraft positions reach the server a couple of minutes after they are
+  broadcast. For a recording that just ended, the app waits and tries again
+  on its own (up to three times).
+</p>
+
+<h3>Find aircraft shows a server error</h3>
+<p class="answer">
+  The message says what went wrong: no connection, the server busy (try again
+  in a minute — it runs one analysis at a time and limits how often each
+  connection can ask), or the recording outside its area or time span.
+  Settings ▸ Test connection checks that the server can be reached.
+</p>
+
+<h3>Why does playback at 2× or 4× sound higher?</h3>
+<p class="answer">
+  Faster playback raises the pitch with the speed. That is on purpose: it
+  lifts low aircraft tones into the range a phone speaker can play.
+</p>
+
+<h3>Do I need to enter a server in Settings?</h3>
+<p class="answer">
+  No. The app uses its operator's SkyQuant server by default; the address is
+  built into the app. Settings can point Find aircraft at a different SkyQuant
+  server instead. Everything else in the app works without any server.
+</p>
+
+<h3>Recording other people</h3>
+<p class="answer">
+  Laws about recording conversations or people without their consent differ
+  by place; you are responsible for following the ones that apply where you
+  record.
+</p>
+
+<h3>Is this for aviation use?</h3>
+<p class="answer">
+  No. Matches are estimates from sound and from public ADS-B reports, which
+  can be late, missing or wrong. Do not use the app for navigation, air
+  traffic or flight safety.
+</p>
+
+<h2>Contact</h2>
+<p>
+  Questions, bug reports and feature requests go to the project's issue
+  tracker on GitHub:
+</p>
+<ul>
+  <li><a href="https://github.com/KyleSchaller/skyquant-support/issues">github.com/KyleSchaller/skyquant-support/issues</a></li>
+</ul>
+<p>
+  A useful report says what you did, what you expected and what the app
+  showed instead — plus your iOS version and device. Please do not post
+  recordings of other people, or a recording's exact location, in a public
+  report. If you pointed the app at your own server, leave its address out.
+</p>
+
+<h2>Privacy</h2>
+<p>
+  SkyQuant Audio collects no personal data; Find aircraft sends one clip, its
+  time and its location to be analysed and discarded. The full policy is here:
+  <a href="privacy.html">Privacy Policy</a>.
+</p>
+
+<footer>
+  SkyQuant Audio — support page. Last updated December 24, 2026.
+  <br><a href="../">All SkyQuant apps</a>
+</footer>
+
+</body>
+</html>
