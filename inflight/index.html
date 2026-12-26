@@ -83,11 +83,12 @@
   No. SkyQuant Inflight connects to its operator's SkyQuant server by default —
   the address is built into the app, so there is nothing to set up. Settings
   can point it at a different SkyQuant server (one you run yourself, say):
-  open Settings (the gear), enter that server's address and tap Done. Use an
+  open Settings (the gear), tap "Use a different server", enter that server's
+  address and tap Save. Use an
   <code>https://</code> address: iOS blocks plain <code>http://</code>
   connections to public hosts. "Use built-in server" switches back. If the
-  map says "No SkyQuant server set. Open Settings.", the app has no server
-  to use — enter one there.
+  map's status line says "No server set", the app has no server to use —
+  enter one there.
 </p>
 
 <h3>Why is an aircraft I know is flying not on the map?</h3>
@@ -119,7 +120,7 @@
 <p class="answer">
   Each layer has its own coverage. Satellite clouds cover roughly Hawaii to
   Puerto Rico, 15°N to 50°N. Radar comes from the nearest NEXRAD site with
-  data within 230 km; the status under the cockpit title says when there is
+  data within 230 km; the status line above the cockpit's layer chips says when there is
   none ("no radar with data within 230 km") or the site has not scanned yet.
   The turbulence nowcast covers the contiguous United States only, and
   "off grid or smooth" means no turbulence was modelled nearby or the aircraft

@@ -63,9 +63,9 @@
 <p>
   SkyQuant InOrbit opens on a 3-D globe with every tracked satellite as a dot
   coloured by orbit (low Earth orbit, medium Earth orbit, navigation,
-  geostationary). Tap a dot — or a row on the searchable Table screen — for a
-  short description of the satellite and its orbit, then
-  <strong>Enter Orbit View</strong> to see the Earth from that satellite's
+  geostationary). Tap a dot for its card (what it is, altitude, speed and
+  orbit; <strong>Details</strong> for more) — or a row on the searchable
+  Table screen — then <strong>Ride along</strong> to see the Earth from that satellite's
   live position: a lit globe with the real day/night line, the latest
   weather-satellite imagery, its orbit and ground track, an optional sensor
   beam and footprint, and a cockpit-style display of speed, altitude, period
@@ -76,13 +76,14 @@
 
 <h2>Frequently asked questions</h2>
 
-<h3>The status line says "No SkyQuant server set"</h3>
+<h3>The status line says "No server set"</h3>
 <p class="answer">
   SkyQuant InOrbit connects to its operator's SkyQuant server by default — the
   address is built into the app, so normally there is nothing to set up. This
   message means the build carries no address, or a server address typed in
   Settings is not a valid <code>https://</code> URL. Open Settings (the gear),
-  clear the field or fix the address, and tap Done. iOS blocks plain
+  tap <em>Use a different server</em>, clear the field or fix the address,
+  and tap Save. iOS blocks plain
   <code>http://</code> connections to public hosts. "Use built-in server"
   switches back.
 </p>
@@ -120,7 +121,7 @@
 <h3>Starlink satellites are missing</h3>
 <p class="answer">
   Starlink is about ten thousand satellites, so it is off by default. Turn on
-  <em>Include Starlink</em> in Settings or the Starlink chip on the Map. With
+  <em>Include Starlink</em> in Settings or the Starlink chip on the Globe. With
   it on the app uses noticeably more memory and battery, and older devices may
   feel slower.
 </p>
@@ -138,7 +139,7 @@
 <p class="answer">
   Choose the camera mode: <em>Along track</em>, <em>Nadir</em>, or — with
   the Beam layer on — <em>Boresight</em>. Pinch to pull the camera back behind the satellite (chase view) and
-  double-tap to ride along again. On the Map, drag to spin the globe and
+  double-tap to ride along again. On the Globe, drag to spin the globe and
   pinch to zoom.
 </p>
 
@@ -196,7 +197,7 @@
 </p>
 
 <footer>
-  SkyQuant InOrbit — support page. Last updated December 24, 2026.
+  SkyQuant InOrbit — support page. Last updated December 25, 2026.
   <br><a href="../">All SkyQuant apps</a>
 </footer>
 
