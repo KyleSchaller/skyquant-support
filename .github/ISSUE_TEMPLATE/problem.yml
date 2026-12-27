@@ -17,6 +17,7 @@ body:
         - SkyQuant AR
         - SkyQuant Inflight
         - SkyQuant InOrbit
+        - SkyQuant Vision
     validations:
       required: true
   - type: textarea

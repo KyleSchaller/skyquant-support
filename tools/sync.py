@@ -3,7 +3,7 @@ import re,os,html
 # here and rebuilds the front page. Run it with the app repositories checked out
 # beside this one: python3 tools/sync.py
 S=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R=os.path.dirname(S)+'/'
-apps=[('sd','SkyquantSD'),('water','SkyQuant-Water'),('los','Skyquant-LOS'),('rf','Skyquant-RF'),('audio','Skyquant-Audio'),('ar','skyquantAR'),('inflight','skyquant-inflight'),('inorbit','SkyQuant-InOrbit')]
+apps=[('sd','SkyquantSD'),('water','SkyQuant-Water'),('los','Skyquant-LOS'),('rf','Skyquant-RF'),('audio','Skyquant-Audio'),('ar','skyquantAR'),('inflight','skyquant-inflight'),('inorbit','SkyQuant-InOrbit'),('vision','skyquant-vision')]
 ISS='https://github.com/KyleSchaller/skyquant-support/issues'; cards=[]; style=None
 for slug,repo in apps:
     d=f'{R}{repo}/docs/'

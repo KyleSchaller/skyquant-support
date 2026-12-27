@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyQuant Vision — Support</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1c1c1e;
+    --muted: #5c5c64;
+    --rule: #d9d9e0;
+    --link: #0a58c7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131316;
+      --fg: #ececf0;
+      --muted: #a0a0aa;
+      --rule: #34343c;
+      --link: #7fb4ff;
+    }
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto;
+    padding: 2rem 1.15rem 3.5rem;
+    max-width: 40em;
+    background: var(--bg);
+    color: var(--fg);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+  }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 .2rem; }
+  h2 {
+    font-size: 1.15rem;
+    margin: 2.2rem 0 .6rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+  }
+  h3 { font-size: 1rem; margin: 1.4rem 0 .3rem; }
+  p, ul { margin: 0 0 1rem; }
+  ul { padding-left: 1.3rem; }
+  li { margin-bottom: .4rem; }
+  a { color: var(--link); }
+  .tagline { color: var(--muted); margin: 0 0 1.6rem; font-size: 1.02rem; }
+  .answer { margin-top: 0; }
+  code { font-size: .92em; }
+  footer {
+    margin-top: 2.6rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: .9rem;
+  }
+</style>
+</head>
+<body>
+
+<h1>SkyQuant Vision — Support</h1>
+<p class="tagline">See where the radio transmitters around you are, on the live camera view.</p>
+
+<p>
+  Point your iPhone or iPad around you and SkyQuant Vision marks the
+  significant radio transmitters nearby — FM, AM and TV broadcast towers, cell
+  masts, weather and air traffic radars, navigation beacons and more — at their
+  true direction and elevation, each one radiating in a color that shows its
+  frequency. Tap a site to see what transmits there. A readout estimates the
+  RF energy reaching you as a share of the FCC limit. The transmitter list
+  comes from a SkyQuant server; the app is its client. It is a tool for
+  curiosity, education and planning — not a measuring instrument, and not a
+  health or safety device.
+</p>
+
+<h2>Frequently asked questions</h2>
+
+<h3>Do I need to enter a server in Settings?</h3>
+<p class="answer">
+  No. SkyQuant Vision connects to its operator's SkyQuant server by default —
+  the address is built into the app, so there is nothing to set up. Settings
+  (the gear button) can point it at a different SkyQuant server: tap "Use a
+  different server", enter that server's address and tap Save. Use an
+  <code>https://</code> address: iOS blocks plain <code>http://</code>
+  connections to public hosts. "Use built-in server" switches back.
+</p>
+
+<h3>Nothing appears, or it says "Finding your location…"</h3>
+<p class="answer">
+  The app needs your location before it can ask for the transmitters around
+  you. Allow location access when asked (or in the iOS Settings app ▸
+  SkyQuant Vision ▸ Location ▸ While Using the App) and give the phone a
+  moment to get a fix. A red "Location access is off" banner, with an Open
+  Settings button, means access is turned off.
+</p>
+
+<h3>The picture behind the markers is dark</h3>
+<p class="answer">
+  Camera access is off, and a "Camera access is off" banner says so. Tap its
+  Open Settings button and turn Camera on. The markers still show without it,
+  over a dark background.
+</p>
+
+<h3>The markers do not line up with the real towers</h3>
+<p class="answer">
+  The direction comes from the compass, which metal, magnets, a MagSafe
+  accessory or a car mount can throw off by many degrees; the app shows
+  "Compass ±20°, calibrate" under the top bar when it is unreliable. Step away
+  from metal and move the phone in a figure-8. A thin line shows the terrain
+  skyline the app expects: if it does not sit on the real skyline, open
+  Calibrate at the bottom of the screen and either tap Align and drag the view
+  until it does, or aim at a clear ridgeline and tap Auto.
+</p>
+
+<h3>What does "RF energy here" mean?</h3>
+<p class="answer">
+  It is an estimate of the radio-frequency power density where you stand,
+  added up over every transmitter in the list — whichever way the camera
+  points and whichever layers are shown — and given as a share of the FCC's
+  general public exposure limit (and, in the details, the occupational limit).
+  It is <strong>calculated</strong> from public license records and typical
+  figures, not measured: a phone cannot measure it. It uses typical antenna
+  patterns and heights, so it is least certain close to a tower, and it ignores
+  buildings. It leaves out your own phone, Wi-Fi, small cells, transmitters
+  missing from the records, aircraft and satellites. It is not a compliance
+  determination.
+</p>
+
+<h3>Why is a site I know about missing?</h3>
+<p class="answer">
+  Broadcast stations come from the national license databases of the United
+  States, Canada, Australia and the United Kingdom, so elsewhere no broadcast
+  towers are listed (and the RF energy estimate has none of them). Cell masts
+  come from OpenStreetMap, which volunteers map unevenly, so many places have
+  few or none. The app lists up to 150 sites within the search radius you choose
+  in Settings (50 to 250 km). Settings ▸ About ▸ Data sources and credits shows
+  what each source covers.
+</p>
+
+<h3>What do the colors, sizes and dashes mean?</h3>
+<p class="answer">
+  The color is the frequency of the site's strongest transmitter of the kinds
+  you have switched on: red for low frequencies (AM) through yellow (FM, TV),
+  green and blue (cell, radar) to violet. Bigger and brighter means a stronger
+  estimated signal. Dashed, dimmer rings mean the straight path from the site
+  to you crosses terrain ("Behind terrain").
+</p>
+
+<h3>An error banner appears</h3>
+<p class="answer">
+  The banner repeats what went wrong: the server's own message, an HTTP status
+  or a timeout. The last list stays on screen, and the readout says when it is
+  from. Check your connection and tap Refresh at the bottom of the screen.
+</p>
+
+<h2>Contact</h2>
+<p>
+  Questions, bug reports and feature requests go to the project's issue
+  tracker on GitHub:
+</p>
+<ul>
+  <li><a href="https://github.com/KyleSchaller/skyquant-support/issues">github.com/KyleSchaller/skyquant-support/issues</a></li>
+</ul>
+<p>
+  A useful report says roughly where you were (a city or region is enough),
+  which way you were pointing, what you expected and what the app showed
+  instead — plus your iOS version and device. If you pointed the app at your
+  own server, please leave its address out of a public report.
+</p>
+
+<h2>Privacy</h2>
+<p>
+  SkyQuant Vision collects no personal data. Your location, rounded to about
+  100 m, is sent to the server only to find the transmitters around you, and
+  the camera image never leaves your device. The full policy is here:
+  <a href="privacy.html">Privacy Policy</a>.
+</p>
+
+<footer>
+  SkyQuant Vision — support page. Last updated December 27, 2026.
+  <br><a href="../">All SkyQuant apps</a>
+</footer>
+
+</body>
+</html>
